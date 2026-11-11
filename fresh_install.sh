@@ -37,7 +37,8 @@ dnf5 install -y \
     slurp \
     `# Clipboard` \
     wl-clipboard \
-    `# Polkit agent` \
+    `# PolicyKit and authentication agent` \
+    polkit \
     hyprpolkitagent \
     `# Screen lock` \
     hyprlock \
@@ -56,6 +57,8 @@ dnf5 install -y \
     gvfs-mtp \
     file-roller \
     loupe \
+    `# Disk partitioning` \
+    gparted \
     `# Bluetooth` \
     blueman \
     `# Calculator` \
