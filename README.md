@@ -1,12 +1,12 @@
 # fedora-config
 
-Hyprland desktop environment on Fedora 43 — minimal, Nord-themed.
+Hyprland desktop environment on Fedora 44 or later — minimal, Nord-themed.
 
 ## Stack
 
 | Component | Package |
 |---|---|
-| WM | Hyprland (solopasha/hyprland COPR) |
+| WM | Hyprland (lionheartp/Hyprland COPR) |
 | Display Manager | SDDM (custom Nord theme) |
 | Terminal | foot |
 | Launcher | wofi |
@@ -27,7 +27,8 @@ Hyprland desktop environment on Fedora 43 — minimal, Nord-themed.
 
 ## Fresh system setup
 
-Run these in order on a minimal Fedora 43 install.
+Run these in order on a minimal Fedora 44 or later install. Check that the
+`lionheartp/Hyprland` COPR supports your Fedora release before installing.
 
 **1. Clone this repo**
 ```bash

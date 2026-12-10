@@ -2,7 +2,7 @@
 
 ## Project
 
-This repository configures a Nord-themed Fedora 43 desktop using Hyprland, AGS v3/GTK4, Astal, SDDM, Dunst and Wofi. Keep changes consistent with the existing configuration and avoid modifying unrelated personal settings.
+This repository configures a Nord-themed Fedora 44 or later desktop using Hyprland, AGS v3/GTK4, Astal, SDDM, Dunst and Wofi. Check that the `lionheartp/Hyprland` COPR supports the target Fedora release. Keep changes consistent with the existing configuration and avoid modifying unrelated personal settings.
 
 ## Where to make changes
 

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ── COPR ─────────────────────────────────────
-dnf5 copr enable solopasha/hyprland -y
+dnf5 copr enable lionheartp/Hyprland -y
 
 # ── Packages ─────────────────────────────────
 dnf5 install -y \
