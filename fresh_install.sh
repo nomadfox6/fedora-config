@@ -9,6 +9,7 @@ dnf5 install -y \
     `# Hyprland & Wayland core` \
     hyprland \
     hyprland-devel \
+    hyprland-guiutils \
     qt5-qtwayland \
     qt6-qtwayland \
     `# XDG portals` \
@@ -79,7 +80,7 @@ dnf5 install -y \
     papirus-icon-theme \
     adwaita-cursor-theme \
     `# Wallpaper` \
-    swww \
+    awww \
     waypaper \
     python3-imageio \
     python3-screeninfo \
@@ -101,14 +102,18 @@ dnf5 install -y \
     gjs gjs-devel \
     gobject-introspection-devel \
     gtk4-devel gtk4-layer-shell-devel \
-    glib2-devel json-glib-devel \
+    glib2-devel json-glib-devel gdk-pixbuf2-devel \
     wayland-protocols-devel \
-    appmenu-glib-translator appmenu-glib-translator-devel \
     `# Flatpak` \
     flatpak
 
 # ── Astal ─────────────────────────────────────
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 USER_HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
+export PKG_CONFIG_PATH="/usr/local/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+
+echo "==> Building appmenu-glib-translator..."
+bash "$SCRIPT_DIR/build-appmenu.sh"
 
 echo "==> Cloning and building Astal..."
 git clone https://github.com/aylur/astal.git "$USER_HOME/astal"
@@ -150,7 +155,7 @@ echo "==> Building cursor-clip..."
 sudo -u "$SUDO_USER" git clone https://github.com/Sirulex/cursor-clip "$USER_HOME/cursor-clip"
 sudo -u "$SUDO_USER" bash -c "cd '$USER_HOME/cursor-clip' && cargo build --release"
 sudo -u "$SUDO_USER" mkdir -p "$USER_HOME/.local/bin"
-sudo -u "$SUDO_USER" cp "$USER_HOME/cursor-clip/target/release/cursor-clip" "$USER_HOME/.local/bin/"
+sudo -u "$SUDO_USER" cp "$USER_HOME/cursor-clip/target/release/cursor-clip-daemon" "$USER_HOME/cursor-clip/target/release/cursor-clip-toggle" "$USER_HOME/.local/bin/"
 
 # ── Remove unwanted COPR packages ────────────
 echo "==> Removing unwanted packages..."
@@ -167,13 +172,21 @@ chown -R "$SUDO_USER:$SUDO_USER" "$USER_HOME/.local/share/themes/Nordic"
 
 # ── GTK settings (gsettings only — files managed by install.sh) ──────────────
 echo "==> Applying GTK settings..."
-sudo -u "$SUDO_USER" gsettings set org.gnome.desktop.interface gtk-theme 'Nordic'
-sudo -u "$SUDO_USER" gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
-sudo -u "$SUDO_USER" gsettings set org.gnome.desktop.interface cursor-theme 'Adwaita'
-sudo -u "$SUDO_USER" gsettings set org.gnome.desktop.interface font-name 'JetBrains Mono 11'
-sudo -u "$SUDO_USER" gsettings set org.gnome.desktop.interface document-font-name 'JetBrains Mono 11'
-sudo -u "$SUDO_USER" gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrains Mono 11'
-sudo -u "$SUDO_USER" gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+USER_RUNTIME_DIR="/run/user/$(id -u "$SUDO_USER")"
+if [ -S "$USER_RUNTIME_DIR/bus" ]; then
+    GTK_SESSION=(env "XDG_RUNTIME_DIR=$USER_RUNTIME_DIR" "DBUS_SESSION_BUS_ADDRESS=unix:path=$USER_RUNTIME_DIR/bus")
+else
+    GTK_SESSION=(env -u DBUS_SESSION_BUS_ADDRESS dbus-run-session --)
+fi
+sudo -u "$SUDO_USER" "${GTK_SESSION[@]}" bash -e -c '
+    gsettings set org.gnome.desktop.interface gtk-theme "Nordic"
+    gsettings set org.gnome.desktop.interface icon-theme "Papirus-Dark"
+    gsettings set org.gnome.desktop.interface cursor-theme "Adwaita"
+    gsettings set org.gnome.desktop.interface font-name "JetBrains Mono 11"
+    gsettings set org.gnome.desktop.interface document-font-name "JetBrains Mono 11"
+    gsettings set org.gnome.desktop.interface monospace-font-name "JetBrains Mono 11"
+    gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
+'
 
 # ── Monique (display configurator) ───────────
 echo "==> Installing Monique..."
@@ -181,7 +194,6 @@ sudo -u "$SUDO_USER" pip3 install --user monique
 
 # ── SDDM Nordic theme ────────────────────────
 echo "==> Installing SDDM Nordic theme..."
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p /usr/share/sddm/themes/nordic
 cp "$SCRIPT_DIR/sddm-nordic/metadata.desktop" /usr/share/sddm/themes/nordic/
 cp "$SCRIPT_DIR/sddm-nordic/Main.qml"         /usr/share/sddm/themes/nordic/

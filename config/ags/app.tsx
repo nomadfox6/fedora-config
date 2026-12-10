@@ -516,7 +516,7 @@ function PowerButtons() {
                     <label cssClasses={["power-icon"]} label={"\uF01E"} />
                 </button>
                 <button cssClasses={["power-btn"]} tooltipText="Log out"
-                    onClicked={() => ask(() => run(["hyprctl", "dispatch", "exit"]))}>
+                    onClicked={() => ask(() => run(["hyprctl", "dispatch", "hl.dsp.exit()"]))}>
                     <label cssClasses={["power-icon"]} label={"\uF08B"} />
                 </button>
                 <button cssClasses={["power-btn"]} tooltipText="Lock screen"
@@ -644,7 +644,7 @@ const IDLE_PRESETS = [
         conf: `general {
     lock_cmd         = pidof hyprlock || hyprlock
     before_sleep_cmd = loginctl lock-session
-    after_sleep_cmd  = hyprctl dispatch dpms on
+    after_sleep_cmd  = hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'
 }
 
 listener {
@@ -660,8 +660,8 @@ listener {
 
 listener {
     timeout    = 300
-    on-timeout = hyprctl dispatch dpms off
-    on-resume  = hyprctl dispatch dpms on
+    on-timeout = hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'
+    on-resume  = hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'
 }
 `,
     },
@@ -671,7 +671,7 @@ listener {
         conf: `general {
     lock_cmd         = pidof hyprlock || hyprlock
     before_sleep_cmd = loginctl lock-session
-    after_sleep_cmd  = hyprctl dispatch dpms on
+    after_sleep_cmd  = hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'
 }
 
 listener {
@@ -687,8 +687,8 @@ listener {
 
 listener {
     timeout    = 1200
-    on-timeout = hyprctl dispatch dpms off
-    on-resume  = hyprctl dispatch dpms on
+    on-timeout = hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'
+    on-resume  = hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'
 }
 `,
     },
@@ -698,7 +698,7 @@ listener {
         conf: `general {
     lock_cmd         = pidof hyprlock || hyprlock
     before_sleep_cmd = loginctl lock-session
-    after_sleep_cmd  = hyprctl dispatch dpms on
+    after_sleep_cmd  = hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'
 }
 `,
     },
@@ -1057,7 +1057,7 @@ function WorkspaceCard({ ws, focusedWs, hide }: {
             hexpand={false}
             halign={Gtk.Align.START}
             onClicked={() => {
-                hypr.dispatch("workspace", wsId.toString())
+                Gio.Subprocess.new(["hyprctl", "dispatch", `hl.dsp.focus({ workspace = ${wsId} })`], Gio.SubprocessFlags.NONE)
                 hide()
             }}
             $={(self) => {

@@ -40,6 +40,7 @@ echo ""
 echo "==> Linking config files..."
 
 link "$REPO/config/hypr/hyprland.conf"      "$CONFIG/hypr/hyprland.conf"
+link "$REPO/config/hypr/hyprland.lua"       "$CONFIG/hypr/hyprland.lua"
 link "$REPO/config/hypr/hyprlock.conf"      "$CONFIG/hypr/hyprlock.conf"
 link "$REPO/config/hypr/hypridle.conf"      "$CONFIG/hypr/hypridle.conf"
 link "$REPO/config/hypr/battery-notify.sh"  "$CONFIG/hypr/battery-notify.sh"

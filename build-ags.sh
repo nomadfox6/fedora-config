@@ -8,9 +8,13 @@ dnf5 install -y \
     gjs gjs-devel \
     gobject-introspection-devel \
     gtk4-devel gtk4-layer-shell-devel \
-    glib2-devel json-glib-devel \
-    wayland-protocols-devel \
-    appmenu-glib-translator appmenu-glib-translator-devel
+    glib2-devel json-glib-devel gdk-pixbuf2-devel \
+    wayland-protocols-devel
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PKG_CONFIG_PATH="/usr/local/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+echo "==> Building appmenu-glib-translator..."
+bash "$SCRIPT_DIR/build-appmenu.sh"
 
 # ── Phase 2: Astal ───────────────────────────
 echo "==> Cloning Astal..."

@@ -7,8 +7,8 @@ This repository configures a Nord-themed Fedora 44 or later desktop using Hyprla
 ## Where to make changes
 
 - `config/ags/app.tsx` and `config/ags/style.css`: panel, tray, workspace overview, notifications and settings. The files linked under `~/.config/ags/` point into this repository.
-- `config/hypr/hyprland.conf`: keybindings, environment and session autostart. `hypridle.conf`, `hyprlock.conf` and `battery-notify.sh` are alongside it.
-- `~/.config/hypr/monitors.conf` is machine-specific, not tracked, and may be managed by Monique. Preserve it.
+- `config/hypr/hyprland.lua`: Hyprland 0.55+ keybindings, environment and session autostart; `hyprland.conf` is the legacy configuration. `hypridle.conf`, `hyprlock.conf` and `battery-notify.sh` are alongside them.
+- `~/.config/hypr/monitors.lua` and `monitors.conf` are machine-specific, not tracked, and may be managed by Monique. Preserve them.
 - `fresh_install.sh`: root-run Fedora package installation and initial system setup. `install.sh`: user-run configuration symlink setup. `install_personal.sh`: optional personal apps. `build-ags.sh`: separate AGS/Astal build script.
 - `sddm-nordic/`: SDDM theme. Other desktop configuration lives under `config/`.
 
@@ -22,6 +22,7 @@ Check symlink targets and `git status` before editing. Changes in linked configu
 - Tray popovers use GTK styling in `style.css`; test menu readability as well as hover and submenu states when changing them.
 - PolicyKit has a system authorization service and a separate graphical authentication agent. Hyprland starts `hyprpolkitagent.service` as a user service; inspect it with `systemctl --user status hyprpolkitagent.service`. On this Fedora installation its executable is `/usr/libexec/hyprpolkitagent`. Check the package's installed paths rather than assuming them.
 - Hyprland `exec-once` entries run at session startup; `hyprctl reload` does not restart them. Start or restart a changed user service separately when needed.
+- AstalHyprland has an [open issue](https://github.com/Aylur/astal/issues/492) with named and special workspaces on Hyprland 0.57; numbered workspaces were tested on Fedora 45.
 
 ## Validation and workflow
 

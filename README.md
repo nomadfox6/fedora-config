@@ -13,7 +13,7 @@ Hyprland desktop environment on Fedora 44 or later — minimal, Nord-themed.
 | Notifications | dunst |
 | Panel | AGS v3 (built from source) |
 | Audio | PipeWire + WirePlumber |
-| Wallpaper | swww + waypaper |
+| Wallpaper | awww + waypaper |
 | File Manager | Nautilus |
 | Bluetooth | blueman |
 | Clipboard | cursor-clip |
@@ -79,7 +79,8 @@ fedora-config/
 │   └── 10-nordic.conf      # Activates theme in /etc/sddm.conf.d/
 └── config/
     ├── hypr/
-    │   ├── hyprland.conf   # WM config, keybinds, autostart
+    │   ├── hyprland.lua    # Hyprland 0.55+ config, keybinds, autostart
+    │   ├── hyprland.conf   # Legacy Hyprland config
     │   ├── hyprlock.conf   # Lock screen
     │   └── hypridle.conf   # Idle/sleep timeouts
     ├── ags/
@@ -100,6 +101,7 @@ fedora-config/
 
 ## Notes
 
-- `~/.config/hypr/monitors.conf` is **not tracked** — it is machine-specific and written by Monique (display configurator). An empty file is created by `install.sh` if missing.
+- `~/.config/hypr/monitors.lua` and `monitors.conf` are **not tracked** — they are machine-specific and can be written by Monique. The Lua configuration loads `monitors.lua` when present; `install.sh` creates an empty legacy `monitors.conf` if missing.
+- AstalHyprland has an [open compatibility issue](https://github.com/Aylur/astal/issues/492) with named and special workspaces on Hyprland 0.57. Numbered workspace display and switching were tested on Fedora 45.
 - AGS v3 and Astal are built from source — `build-ags.sh` documents the process and is called by `fresh_install.sh`.
 - `fresh_install.sh` must be run as root (`sudo`). `install.sh` must be run as your regular user.
