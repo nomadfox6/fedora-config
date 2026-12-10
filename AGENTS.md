@@ -9,7 +9,7 @@ This repository configures a Nord-themed Fedora 44 or later desktop using Hyprla
 - `config/ags/app.tsx` and `config/ags/style.css`: panel, tray, workspace overview, notifications and settings. The files linked under `~/.config/ags/` point into this repository.
 - `config/hypr/hyprland.lua`: Hyprland 0.55+ keybindings, environment and session autostart; `hyprland.conf` is the legacy configuration. `hypridle.conf`, `hyprlock.conf` and `battery-notify.sh` are alongside them.
 - `~/.config/hypr/monitors.lua` and `monitors.conf` are machine-specific, not tracked, and may be managed by Monique. Preserve them.
-- `fresh_install.sh`: root-run Fedora package installation and initial system setup. `install.sh`: user-run configuration symlink setup. `install_personal.sh`: optional personal apps. `build-ags.sh`: separate AGS/Astal build script.
+- `fresh_install.sh`: root-run Fedora package installation and initial system setup. `packages.sh`: shared RPM list for fresh installs and `update.sh`. `install.sh`: user-run configuration symlink setup. `install_personal.sh`: optional personal apps. `build-ags.sh`: separate AGS/Astal build script.
 - `sddm-nordic/`: SDDM theme. Other desktop configuration lives under `config/`.
 
 Check symlink targets and `git status` before editing. Changes in linked configuration files affect the live user's configuration. `fresh_install.sh` performs system-wide installs, clones, builds and service changes; don't run it just to validate a small edit. `update.sh` pulls from Git and restarts services, so inspect it before using it as a reload shortcut.

@@ -24,8 +24,14 @@ link() {
         green "  updated  $dest"
     elif [ -e "$dest" ]; then
         # Real file exists — back it up then replace
-        mv "$dest" "${dest}.bak"
-        yellow "  backed up $dest -> ${dest}.bak"
+        local backup="${dest}.bak"
+        local n=1
+        while [ -e "$backup" ] || [ -L "$backup" ]; do
+            backup="${dest}.bak.$n"
+            n=$((n + 1))
+        done
+        mv "$dest" "$backup"
+        yellow "  backed up $dest -> $backup"
         ln -s "$src" "$dest"
         green "  linked   $dest"
     else

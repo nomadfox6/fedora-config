@@ -1,114 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/packages.sh"
 
 # ── COPR ─────────────────────────────────────
 dnf5 copr enable lionheartp/Hyprland -y
 
 # ── Packages ─────────────────────────────────
-dnf5 install -y \
-    `# Hyprland & Wayland core` \
-    hyprland \
-    hyprland-devel \
-    hyprland-guiutils \
-    qt5-qtwayland \
-    qt6-qtwayland \
-    `# XDG portals` \
-    xdg-desktop-portal \
-    xdg-desktop-portal-hyprland \
-    `# Keyring` \
-    gnome-keyring \
-    `# Display manager` \
-    sddm \
-    `# Printing` \
-    cups \
-    system-config-printer \
-    `# Terminal` \
-    foot \
-    `# Launcher` \
-    wofi \
-    `# Notifications` \
-    dunst \
-    libnotify \
-    `# Audio` \
-    pipewire \
-    pipewire-pulseaudio \
-    wireplumber \
-    `# Screenshots` \
-    grim \
-    slurp \
-    `# Clipboard` \
-    wl-clipboard \
-    `# PolicyKit and authentication agent` \
-    polkit \
-    hyprpolkitagent \
-    `# Screen lock` \
-    hyprlock \
-    hypridle \
-    `# Network` \
-    NetworkManager-wifi \
-    network-manager-applet \
-    iwlwifi-mvm-firmware \
-    linux-firmware \
-    wireguard-tools \
-    `# Browser` \
-    firefox \
-    `# File manager` \
-    nautilus \
-    gvfs \
-    gvfs-mtp \
-    gvfs-smb \
-    samba-client \
-    file-roller \
-    loupe \
-    `# Disk partitioning` \
-    gparted \
-    `# Bluetooth` \
-    blueman \
-    `# Calculator` \
-    gnome-calculator \
-    `# Sync` \
-    seafile-client \
-    syncthing \
-    `# User directories` \
-    xdg-user-dirs \
-    `# Fonts` \
-    jetbrains-mono-fonts \
-    fontawesome-6-free-fonts \
-    fontawesome-6-brands-fonts \
-    google-noto-color-emoji-fonts \
-    `# GTK theme & icons` \
-    papirus-icon-theme \
-    adwaita-cursor-theme \
-    `# Wallpaper` \
-    awww \
-    waypaper \
-    python3-imageio \
-    python3-screeninfo \
-    python3-platformdirs \
-    `# Python (Monique and pip tools)` \
-    python3 \
-    python3-pip \
-    python3-gobject \
-    gtk4 \
-    libadwaita \
-    `# cursor-clip build dependencies` \
-    rust \
-    cargo \
-    dbus-devel \
-    libadwaita-devel \
-    `# AGS / hyprview build dependencies` \
-    meson ninja-build vala valadoc golang npm \
-    cmake gcc-c++ \
-    gjs gjs-devel \
-    gobject-introspection-devel \
-    gtk4-devel gtk4-layer-shell-devel \
-    glib2-devel json-glib-devel gdk-pixbuf2-devel \
-    wayland-protocols-devel \
-    `# Flatpak` \
-    flatpak
+dnf5 install -y "${PACKAGES[@]}"
 
 # ── Astal ─────────────────────────────────────
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 USER_HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
 export PKG_CONFIG_PATH="/usr/local/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
 

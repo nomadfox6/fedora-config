@@ -55,6 +55,20 @@ SDDM will start. Log in to Hyprland.
 
 All config files in `~/.config/` are symlinks into this repo. Edit them in place — changes are immediately reflected in the repo.
 
+To update an existing installation, run as your regular user:
+
+```bash
+cd ~/fedora-config
+git pull --ff-only
+bash update.sh
+```
+
+The update installs the same Fedora packages as `fresh_install.sh`, builds AGS,
+Astal and cursor-clip in temporary directories, installs Gradia and Monique,
+and refreshes the config links. It asks before installing the SDDM theme. Package
+installation and system-wide builds require sudo; log out and back in after the
+update. Existing config files are backed up before they are replaced by links.
+
 To commit and push an update:
 ```bash
 cd ~/fedora-config
@@ -72,7 +86,8 @@ fedora-config/
 ├── fresh_install.sh        # Full system install (run as root)
 ├── fresh_install.sh.bak    # Backup of install script before last edit
 ├── build-ags.sh            # AGS/Astal build script (reference)
-├── install.sh              # Symlinks configs, installs SDDM theme
+├── packages.sh             # Shared Fedora package list
+├── install.sh              # Symlinks user config files
 ├── sddm-nordic/
 │   ├── Main.qml            # SDDM greeter UI
 │   ├── metadata.desktop    # SDDM theme metadata
@@ -103,5 +118,5 @@ fedora-config/
 
 - `~/.config/hypr/monitors.lua` and `monitors.conf` are **not tracked** — they are machine-specific and can be written by Monique. The Lua configuration loads `monitors.lua` when present; `install.sh` creates an empty legacy `monitors.conf` if missing.
 - AstalHyprland has an [open compatibility issue](https://github.com/Aylur/astal/issues/492) with named and special workspaces on Hyprland 0.57. Numbered workspace display and switching were tested on Fedora 45.
-- AGS v3 and Astal are built from source — `build-ags.sh` documents the process and is called by `fresh_install.sh`.
+- AGS v3 and Astal are built from source by `fresh_install.sh` and `update.sh`; `build-ags.sh` is a separate build helper.
 - `fresh_install.sh` must be run as root (`sudo`). `install.sh` must be run as your regular user.
