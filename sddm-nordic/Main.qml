@@ -1,5 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Layouts 1.15
+import QtQuick.Controls 2.15 as Controls
 import SddmComponents 2.0
 
 Rectangle {
@@ -139,12 +140,97 @@ Rectangle {
                     color: "#D8DEE9"
                     selectByMouse: true
                     Keys.onReturnPressed: doLogin()
-                    Keys.onTabPressed: loginBtn.forceActiveFocus()
+                    Keys.onTabPressed: sessionSelector.forceActiveFocus()
                 }
 
                 MouseArea {
                     anchors.fill: parent
                     onClicked: passInput.forceActiveFocus()
+                }
+            }
+
+            Item { width: 1; height: 14 }
+
+            Text {
+                width: parent.width
+                text: "Session"
+                font.family: "JetBrains Mono"
+                font.pixelSize: 12
+                color: "#81A1C1"
+                bottomPadding: 6
+            }
+
+            Controls.ComboBox {
+                id: sessionSelector
+                width: parent.width
+                height: 44
+                model: sessionModel
+                textRole: "name"
+                currentIndex: sessionModel.lastIndex
+                font.family: "JetBrains Mono"
+                font.pixelSize: 14
+                activeFocusOnTab: true
+                KeyNavigation.tab: loginBtn
+                KeyNavigation.backtab: passInput
+
+                background: Rectangle {
+                    radius: 8
+                    color: "#3B4252"
+                    border.color: sessionSelector.activeFocus || sessionSelector.hovered ? "#88C0D0" : "#4C566A"
+                    border.width: 2
+                }
+
+                contentItem: Text {
+                    leftPadding: 14
+                    rightPadding: 36
+                    text: sessionSelector.displayText
+                    font: sessionSelector.font
+                    color: "#D8DEE9"
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                }
+
+                indicator: Text {
+                    x: sessionSelector.width - width - 14
+                    y: (sessionSelector.height - height) / 2
+                    text: "▾"
+                    color: "#D8DEE9"
+                    font.pixelSize: 16
+                }
+
+                delegate: Controls.ItemDelegate {
+                    width: sessionSelector.width
+                    highlighted: sessionSelector.highlightedIndex === index
+                    contentItem: Text {
+                        text: model.name
+                        font: sessionSelector.font
+                        color: "#D8DEE9"
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                    }
+                    background: Rectangle {
+                        color: parent.highlighted || parent.hovered ? "#4C566A" : "#3B4252"
+                    }
+                }
+
+                popup: Controls.Popup {
+                    y: sessionSelector.height
+                    width: sessionSelector.width
+                    implicitHeight: contentItem.implicitHeight
+                    padding: 2
+                    contentItem: ListView {
+                        clip: true
+                        implicitHeight: Math.min(contentHeight, 220)
+                        model: sessionSelector.popup.visible ? sessionSelector.delegateModel : null
+                        currentIndex: sessionSelector.highlightedIndex
+                        Controls.ScrollIndicator.vertical: Controls.ScrollIndicator { }
+                    }
+                    background: Rectangle {
+                        color: "#3B4252"
+                        border.color: "#88C0D0"
+                        border.width: 2
+                        radius: 6
+                    }
                 }
             }
 
@@ -276,7 +362,7 @@ Rectangle {
 
     function doLogin() {
         errorMsg.text = ""
-        sddm.login(userInput.text, passInput.text, sessionModel.lastIndex)
+        sddm.login(userInput.text, passInput.text, sessionSelector.currentIndex)
     }
 
     Component.onCompleted: {
