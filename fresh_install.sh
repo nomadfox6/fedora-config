@@ -55,6 +55,8 @@ dnf5 install -y \
     nautilus \
     gvfs \
     gvfs-mtp \
+    gvfs-smb \
+    samba-client \
     file-roller \
     loupe \
     `# Disk partitioning` \
