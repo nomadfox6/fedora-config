@@ -70,6 +70,8 @@
     foreground = "#BF616A"
     frame_color = "#BF616A"
     timeout = 0
+
+[osd]
     summary = "Volume"
     background = "#2E3440"
     foreground = "#D8DEE9"

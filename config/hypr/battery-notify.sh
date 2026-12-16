@@ -2,8 +2,10 @@
 # Sends persistent critical dunst notifications at 20%, 10%, 5% battery.
 # Only fires once per threshold per discharge cycle. No-op if no battery present.
 
-BAT=$(ls /sys/class/power_supply/BAT* 2>/dev/null | head -1)
-[[ -z "$BAT" ]] && exit 0
+shopt -s nullglob
+batteries=(/sys/class/power_supply/BAT*)
+[[ ${#batteries[@]} -eq 0 ]] && exit 0
+BAT=${batteries[0]}
 
 NOTIFIED=""
 
